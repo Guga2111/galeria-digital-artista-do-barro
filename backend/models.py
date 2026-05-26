@@ -7,6 +7,8 @@ class ArtworkBase(SQLModel):
     artist_name: str
     image_url: str
     whatsapp_number: str
+    category: str | None = None
+    location: str | None = None
 
 
 class Artwork(ArtworkBase, table=True):
