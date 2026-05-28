@@ -123,7 +123,12 @@ export default function Obras() {
               <img
                 src={artwork.image_url}
                 alt={artwork.title}
-                className="w-24 h-24 object-cover rounded-xl shrink-0"
+                className="w-24 h-24 object-cover rounded-xl shrink-0 bg-molda-100"
+                onError={(e) => {
+                  const img = e.currentTarget
+                  img.onerror = null
+                  img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect fill="%23e8ddd3" width="200" height="200"/><text x="100" y="90" text-anchor="middle" font-family="sans-serif" font-size="48" fill="%23b8a089">MOLDA</text><text x="100" y="120" text-anchor="middle" font-family="sans-serif" font-size="14" fill="%23b8a089">sem imagem</text></svg>')
+                }}
               />
               <div className="flex-1 min-w-0 py-1">
                 <h3 className="font-semibold text-molda-900 truncate">{artwork.title}</h3>

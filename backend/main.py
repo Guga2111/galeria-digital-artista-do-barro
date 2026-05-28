@@ -44,3 +44,16 @@ def create_artwork(data: ArtworkCreate, session: Session = Depends(get_session))
     session.commit()
     session.refresh(artwork)
     return artwork
+
+
+@app.put("/api/artworks/{artwork_id}", response_model=Artwork)
+def update_artwork(artwork_id: int, data: ArtworkCreate, session: Session = Depends(get_session)):
+    artwork = session.get(Artwork, artwork_id)
+    if not artwork:
+        raise HTTPException(status_code=404, detail="Obra não encontrada")
+    for key, value in data.model_dump().items():
+        setattr(artwork, key, value)
+    session.add(artwork)
+    session.commit()
+    session.refresh(artwork)
+    return artwork

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ChevronLeft, MapPin, BookOpen, AlertCircle, MessageCircle } from 'lucide-react'
+import { ChevronLeft, MapPin, BookOpen, AlertCircle, MessageCircle, Pencil } from 'lucide-react'
 
 interface Artwork {
   id: number
@@ -71,7 +71,12 @@ export default function ArtworkDetail() {
         <img
           src={artwork.image_url}
           alt={artwork.title}
-          className="w-full h-[55vh] object-cover"
+          className="w-full h-[55vh] object-cover bg-molda-100"
+          onError={(e) => {
+            const img = e.currentTarget
+            img.onerror = null
+            img.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect fill="%23e8ddd3" width="600" height="600"/><text x="300" y="280" text-anchor="middle" font-family="sans-serif" font-size="72" fill="%23b8a089">MOLDA</text><text x="300" y="330" text-anchor="middle" font-family="sans-serif" font-size="24" fill="%23b8a089">sem imagem</text></svg>')
+          }}
         />
         <div className="absolute top-0 left-0 right-0 flex items-center justify-between p-4">
           <Link
@@ -79,6 +84,12 @@ export default function ArtworkDetail() {
             className="w-10 h-10 bg-black/30 backdrop-blur-sm rounded-full flex items-center justify-center"
           >
             <ChevronLeft className="w-5 h-5 text-white" strokeWidth={2} />
+          </Link>
+          <Link
+            to={`/artwork/${id}/edit`}
+            className="w-10 h-10 bg-black/30 backdrop-blur-sm rounded-full flex items-center justify-center"
+          >
+            <Pencil className="w-4 h-4 text-white" strokeWidth={2} />
           </Link>
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent" />

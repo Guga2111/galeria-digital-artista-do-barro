@@ -1,0 +1,18 @@
+services:
+  api:
+    image: molda-api:latest
+    restart: unless-stopped
+    ports:
+      - "8084:8000"
+    volumes:
+      - molda-data:/app/data
+    environment:
+      DATABASE_URL: "sqlite:///data/gallery.db"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+
+volumes:
+  molda-data:
